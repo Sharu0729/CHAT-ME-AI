@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHAT ME! - Local AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <nav class="sidebar" id="sidebar">
+
+            <div class="top-section">
+                <button class="menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <button class="new-chat-btn" onclick="clearChat()">
+                    <i class="fas fa-plus"></i>
+                    <span>New chat</span>
+                </button>
+            </div>
+
+            <div class="history-section">
+                <p class="section-title">Recent</p>
+
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="text"
+                        id="search-history"
+                        placeholder="Search..."
+                        onkeyup="searchChats()"
+                    >
+                </div>
+
+                <div id="history-list"></div>
+            </div>
+
+            <div class="bottom-section">
+                <div class="nav-item" onclick="toggleSettings()">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings & help</span>
+                </div>
+            </div>
+
+        </nav>
+
+        <main class="chat-container">
+
+            <header class="chat-header">
+                <button class="floating-menu-btn" id="floating-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2>CHAT ME! <span>Local AI</span></h2>
+            </header>
+
+            <div id="chat-box" class="chat-messages"></div>
+
+            <div class="input-wrapper">
+
+                <div class="input-bar">
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Ask Mee..."
+                    >
+
+                    <div class="input-tools">
+                        <button id="mic-btn">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+
+                        <button id="send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="disclaimer">
+                    CHAT ME! is AI and can make mistakes.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <span class="close-btn" onclick="toggleSettings()">&times;</span>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-tabs">
+                    <button class="tab-btn active" onclick="switchTab(event, 'general')">
+                        <i class="fas fa-sliders-h"></i> General
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(event, 'speech')">
+                        <i class="fas fa-volume-up"></i> Speech
+                    </button>
+                    <button class="tab-btn" onclick="switchTab(event, 'data')">
+                        <i class="fas fa-user-shield"></i> Data controls
+                    </button>
+                </div>
+
+                <div class="modal-pane-container">
+                    
+                    <div id="general" class="tab-pane active">
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Theme</h4>
+                                <p>Customize how the interface looks</p>
+                            </div>
+                            <button class="ui-btn">Dark Mode</button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Archived chats</h4>
+                                <p>Manage your hidden conversation list</p>
+                            </div>
+                            <button class="ui-btn">Manage</button>
+                        </div>
+                    </div>
+
+                    <div id="speech" class="tab-pane">
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Voice Response</h4>
+                                <p>Enable automatic AI speech readout</p>
+                            </div>
+                            <button class="ui-btn">Enabled</button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Language Pack</h4>
+                                <p>Default output voice engine accent</p>
+                            </div>
+                            <button class="ui-btn">English (US)</button>
+                        </div>
+                    </div>
+
+                    <div id="data" class="tab-pane">
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <h4>Chat History & Training</h4>
+                                <p>Save new chats to this local browser</p>
+                            </div>
+                            <button class="ui-btn" style="color: #10a37f;">Active</button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info" style="max-width: 60%;">
+                                <h4 style="color: #ff4d4d;">Delete all chats</h4>
+                                <p>Permanently wipe all logs from storage</p>
+                            </div>
+                            <button class="ui-btn delete-all-btn" onclick="clearAllData()">Delete all</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <span>CHAT ME! Free Version 1.0</span>
+                <span>System Status: Optimal</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
